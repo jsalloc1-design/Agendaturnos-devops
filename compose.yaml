@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------
+# compose.yaml - Ejecución local de AgendaTurnos (Tarea 8 DevOps)
+# Uso: docker compose up -d --build  ->  http://localhost:8080
+# ---------------------------------------------------------------
+name: agendaturnos
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        APP_VERSION: ${APP_VERSION:-1.0.0}
+        GIT_SHA: ${GIT_SHA:-local}
+        BUILD_DATE: ${BUILD_DATE:-sin-fecha}
+    image: agendaturnos-web:${APP_VERSION:-1.0.0}
+    container_name: agendaturnos-web
+    ports:
+      - "8080:80"                    # portal en http://localhost:8080
+    healthcheck:                     # estado operativo basado en verificacion.html
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/verificacion.html | grep -q 'ESTADO: OK'"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped          # se recupera ante una caída del proceso
+    mem_limit: 128m                  # límites que dan contexto a docker stats
+    cpus: 0.50
+    logging:                         # rotación para que los logs no crezcan sin límite
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,16 @@
+# Variables locales y credenciales
+.env
+.env.*
+!.env.example
+
+# Artefactos y temporales
+*.tar
+*.zip
+*.log
+evidencias/tmp/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

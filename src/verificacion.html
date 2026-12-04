@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaTurnos | Verificación del servicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="verificacion">
+  <main>
+    <h1>Verificación del servicio AgendaTurnos</h1>
+    <!-- Línea consultada por el pipeline y por el healthcheck de Docker Compose -->
+    <p id="estado" class="ok">ESTADO: OK</p>
+    <table>
+      <tr><th>Servicio</th><td>agendaturnos-web (Nginx)</td></tr>
+      <tr><th>Versión</th><td id="version">__APP_VERSION__</td></tr>
+      <tr><th>Commit</th><td id="commit">__GIT_SHA__</td></tr>
+      <tr><th>Construida</th><td id="build">__BUILD_DATE__</td></tr>
+      <tr><th>Contenido</th><td>index.html · styles.css · verificacion.html</td></tr>
+    </table>
+    <p><a href="index.html">Volver al portal</a></p>
+  </main>
+</body>
+</html>

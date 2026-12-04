@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgendaTurnos | Información y solicitud de horas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="marca">
+      <span class="logo" aria-hidden="true">+</span>
+      <div>
+        <h1>AgendaTurnos</h1>
+        <p>Red de centros de atención ambulatoria · Portal de información y solicitud de horas</p>
+      </div>
+    </div>
+    <a class="estado" href="verificacion.html" id="estado-servicio">
+      <span class="punto"></span> Servicio operativo
+    </a>
+  </header>
+
+  <main>
+    <section class="aviso" aria-label="Mensaje de atención">
+      <strong>Mensaje de atención:</strong> la toma de muestras de laboratorio se realiza de lunes a viernes entre 07:30 y 10:00 h.
+      Datos simulados para fines académicos.
+    </section>
+
+    <section aria-labelledby="t-especialidades">
+      <h2 id="t-especialidades">Especialidades</h2>
+      <div class="tarjetas">
+        <article class="tarjeta"><h3>Medicina general</h3><p>Consultas de atención primaria y control preventivo.</p><span>Centro Norte · Centro Sur</span></article>
+        <article class="tarjeta"><h3>Pediatría</h3><p>Control sano y morbilidad infantil.</p><span>Centro Norte</span></article>
+        <article class="tarjeta"><h3>Ginecología</h3><p>Control ginecológico y orientación.</p><span>Centro Sur</span></article>
+        <article class="tarjeta"><h3>Traumatología</h3><p>Lesiones musculoesqueléticas y seguimiento.</p><span>Centro Oriente</span></article>
+        <article class="tarjeta"><h3>Kinesiología</h3><p>Rehabilitación y terapia física.</p><span>Centro Oriente · Centro Sur</span></article>
+        <article class="tarjeta"><h3>Dermatología</h3><p>Evaluación y tratamiento de la piel.</p><span>Centro Norte</span></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="t-horarios">
+      <h2 id="t-horarios">Horarios disponibles (simulados)</h2>
+      <table class="horarios">
+        <thead><tr><th>Especialidad</th><th>Profesional</th><th>Centro</th><th>Día</th><th>Horas disponibles</th></tr></thead>
+        <tbody>
+          <tr><td>Medicina general</td><td>Dra. A. Rojas</td><td>Centro Norte</td><td>Lunes</td><td>08:30 · 09:15 · 11:00</td></tr>
+          <tr><td>Pediatría</td><td>Dr. M. Soto</td><td>Centro Norte</td><td>Martes</td><td>10:00 · 10:30 · 15:00</td></tr>
+          <tr><td>Ginecología</td><td>Dra. P. Vidal</td><td>Centro Sur</td><td>Miércoles</td><td>09:00 · 12:30</td></tr>
+          <tr><td>Traumatología</td><td>Dr. C. Fuentes</td><td>Centro Oriente</td><td>Jueves</td><td>14:00 · 14:45 · 16:30</td></tr>
+          <tr><td>Kinesiología</td><td>Klgo. J. Pérez</td><td>Centro Sur</td><td>Viernes</td><td>08:00 · 08:45 · 09:30</td></tr>
+          <tr><td>Dermatología</td><td>Dra. L. Muñoz</td><td>Centro Norte</td><td>Viernes</td><td>11:15 · 12:00</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="t-solicitud" class="solicitud">
+      <h2 id="t-solicitud">Solicitud de hora</h2>
+      <p class="nota">Formulario demostrativo <strong>no funcional</strong>: no envía ni almacena datos.</p>
+      <form onsubmit="return false;" aria-describedby="t-solicitud">
+        <label>Nombre<input type="text" placeholder="Nombre y apellido" disabled></label>
+        <label>Especialidad
+          <select disabled><option>Medicina general</option><option>Pediatría</option><option>Ginecología</option><option>Traumatología</option><option>Kinesiología</option><option>Dermatología</option></select>
+        </label>
+        <label>Fecha preferida<input type="date" disabled></label>
+        <label>Centro
+          <select disabled><option>Centro Norte</option><option>Centro Sur</option><option>Centro Oriente</option></select>
+        </label>
+        <button type="button" disabled>Solicitar hora</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>AgendaTurnos · versión desplegada publicada en <a href="verificacion.html">verificacion.html</a></span>
+  </footer>
+</body>
+</html>

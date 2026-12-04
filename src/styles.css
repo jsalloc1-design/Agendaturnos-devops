@@ -1,0 +1,32 @@
+:root { --azul:#0b5c8f; --azul2:#e8f2f9; --texto:#1d2a33; --suave:#5c6b75; --linea:#d9e3ea; --ok:#1f9d55; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--texto); background:#f6f9fb; }
+.cabecera { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:22px 40px; background:var(--azul); color:#fff; }
+.marca { display:flex; align-items:center; gap:14px; }
+.logo { width:44px; height:44px; border-radius:10px; background:#fff; color:var(--azul); display:grid; place-items:center; font-size:30px; font-weight:700; }
+.cabecera h1 { margin:0; font-size:1.6rem; }
+.cabecera p { margin:2px 0 0; opacity:.85; font-size:.9rem; }
+.estado { color:#fff; text-decoration:none; background:rgba(255,255,255,.15); padding:8px 14px; border-radius:999px; font-weight:600; font-size:.9rem; }
+.punto { display:inline-block; width:10px; height:10px; border-radius:50%; background:#5ee08f; margin-right:6px; }
+main { max-width:1080px; margin:24px auto; padding:0 24px; }
+h2 { color:var(--azul); margin:28px 0 12px; }
+.aviso { background:#fff7e0; border:1px solid #f1d98c; padding:12px 16px; border-radius:8px; font-size:.95rem; }
+.tarjetas { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; }
+.tarjeta { background:#fff; border:1px solid var(--linea); border-radius:10px; padding:14px 16px; }
+.tarjeta h3 { margin:0 0 6px; font-size:1.05rem; }
+.tarjeta p { margin:0 0 8px; color:var(--suave); font-size:.9rem; }
+.tarjeta span { font-size:.8rem; color:var(--azul); font-weight:600; }
+.horarios { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; overflow:hidden; }
+.horarios th, .horarios td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--linea); font-size:.92rem; }
+.horarios th { background:var(--azul2); }
+.solicitud form { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; background:#fff; border:1px solid var(--linea); border-radius:10px; padding:16px; }
+.solicitud label { display:flex; flex-direction:column; gap:4px; font-size:.88rem; color:var(--suave); }
+.solicitud input, .solicitud select { padding:8px; border:1px solid var(--linea); border-radius:6px; }
+.solicitud button { align-self:end; padding:10px; border:0; border-radius:6px; background:var(--azul); color:#fff; opacity:.6; }
+.nota { color:var(--suave); font-size:.9rem; }
+footer { max-width:1080px; margin:0 auto 32px; padding:0 24px; color:var(--suave); font-size:.85rem; }
+.verificacion main { max-width:640px; margin-top:60px; background:#fff; border:1px solid var(--linea); border-radius:12px; padding:28px 32px; }
+.verificacion h1 { color:var(--azul); font-size:1.4rem; margin-top:0; }
+.verificacion .ok { font-size:1.3rem; font-weight:700; color:var(--ok); }
+.verificacion table { border-collapse:collapse; width:100%; }
+.verificacion th, .verificacion td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--linea); }
