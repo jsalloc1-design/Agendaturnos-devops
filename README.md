@@ -4,7 +4,7 @@
 
 Portal web estático de información y solicitud de horas médicas para una red de centros de atención ambulatoria, servido con **Nginx** en **Docker**. Muestra especialidades, horarios disponibles simulados, un formulario **no funcional** de solicitud de hora y el estado del servicio. Todos los datos son simulados.
 
-**Estudiante:** Joel Sallo Carrasco · **Set A**
+**Set A**
 
 ## Estructura
 
