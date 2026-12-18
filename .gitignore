@@ -7,7 +7,7 @@
 *.tar
 *.zip
 *.log
-evidencias/tmp/
+evidencias/
 
 # Sistema operativo / editores
 .DS_Store
