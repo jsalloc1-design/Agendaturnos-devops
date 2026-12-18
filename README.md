@@ -20,7 +20,8 @@ agendaturnos-devops/
 ├── compose.yaml            # puerto 8080, healthcheck, límites y rotación de logs
 ├── .gitignore
 ├── README.md
-└── evidencias/             # capturas y salidas del pipeline, logs y métricas
+├── scripts/                # medición local (PowerShell) y del runner (Bash)
+└── evidencias/             # exportaciones locales, excluidas del repositorio
 ```
 
 ## Requisitos
@@ -69,4 +70,28 @@ El deploy es **simulado**: se ejecuta en el runner de GitHub y no publica nada e
 
 ## Seguridad
 
-El repositorio no contiene credenciales, tokens ni datos personales. El workflow usa permisos de solo lectura (`contents: read`). El formulario no envía ni almacena información.
+El repositorio no contiene credenciales, tokens ni datos clínicos reales. El workflow usa permisos de solo lectura (`contents: read`). El formulario no envía ni almacena información.
+
+
+## Recolección de evidencias para las actividades 3, 4 y 5
+
+En Windows, abre **Docker Desktop** y una terminal PowerShell en la carpeta del proyecto.
+Ejecuta:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\medir.ps1
+```
+
+La opción Bypass se limita al proceso temporal. Se recrea solamente el contenedor
+AgendaTurnos. El script captura el estado, tres instantáneas completas de
+`docker stats --no-stream` (inicio, después de 20 solicitudes y tras 30 segundos
+de reposo), las respuestas HTTP y los logs con marcas de tiempo. Se guardan
+en `evidencias/<fecha-hora>/`. Los healthchecks automáticos pueden aparecer en
+los registros durante el reposo. No se deben inventar métricas ni editar logs.
+
+El job deploy incluye una observación equivalente mediante `scripts/medir-ci.sh`
+en el runner de GitHub Actions. Sus métricas corresponden al entorno de desarrollo
+simulado y se guardan en el artefacto de cada ejecución. **No deben confundirse
+con las mediciones del Docker Desktop local**, que exige el enunciado.
+
+Cierra el servicio local al terminar las capturas con `docker compose down`.

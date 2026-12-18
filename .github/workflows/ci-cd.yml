@@ -159,6 +159,11 @@ jobs:
           curl -fsS http://localhost:8080/verificacion.html | tee evidencias/verificacion.html
           grep -q "ESTADO: OK" evidencias/verificacion.html
 
+      # Tres instantáneas comparables en el runner: inicio, carga y reposo.
+      # Los resultados son del entorno simulado, no del equipo local.
+      - name: Medir desempeño con 20 solicitudes y reposo
+        run: bash scripts/medir-ci.sh evidencias
+
       - name: Registrar logs y métricas del despliegue
         if: always()
         run: |
